@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Movie - Movie Magic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>🎬 Book Your Movie</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <p class="success-msg">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <select name="movie" required>
+            <option disabled selected>Select Movie</option>
+            <option>Avatar</option>
+            <option>Avengers</option>
+            <option>RRR</option>
+            <option>Pushpa</option>
+        </select>
+
+        <input type="number" name="seats" placeholder="Number of Seats" required>
+
+        <button type="submit" class="btn">Book Now</button>
+    </form>
+    <h3>Your Booking History 🎟</h3>
+
+<table style="width:100%; margin-top:15px; color:white;">
+    <tr>
+        <th>Movie</th>
+        <th>Seats</th>
+    </tr>
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.movie }}</td>
+        <td>{{ booking.seats }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+    <a href="/dashboard" class="btn">Back</a>
+    <a href="/logout" class="btn btn-danger">Logout</a>
+
+    <hr>
+
+    <h3>Your Bookings</h3>
+
+    <table>
+        <tr>
+            <th>Movie</th>
+            <th>Seats</th>
+        </tr>
+
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.movie }}</td>
+            <td>{{ booking.seats }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

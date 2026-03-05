@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Movie Magic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h3>Welcome {{ current_user.email }} 🎉</h3>
+        <h4>Total Bookings: {{ total }}</h4>
+        <p>{{ current_user.email }}</p>
+
+        <a href="/booking" class="btn">Book Movie</a>
+        <a href="/logout" class="btn btn-danger">Logout</a>
+        <a href="/" class="btn">Back</a>
+    </div>
+</body>
+</html>
